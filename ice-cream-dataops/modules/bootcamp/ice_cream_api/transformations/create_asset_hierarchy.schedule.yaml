@@ -1,0 +1,4 @@
+externalId: create_asset_hierarchy
+name: Contextualize asset Hierarchy
+interval: '33 0 * * *'
+
