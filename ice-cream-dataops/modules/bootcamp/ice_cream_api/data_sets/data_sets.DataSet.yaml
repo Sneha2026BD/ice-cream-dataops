@@ -1,3 +1,6 @@
-name: Ice Cream API Data Set
-externalId: {{ icapi_ds_external_id }}
-description: Data set for Ice Cream API ingested data
+- externalId: {{icapi_ds_external_id}}
+  name: Ice Cream Factory Source Data
+  description: This dataset contains asset data for the ice cream cone location.
+  writeProtected: false
+  metadata:
+    origin: cognite-toolkit
