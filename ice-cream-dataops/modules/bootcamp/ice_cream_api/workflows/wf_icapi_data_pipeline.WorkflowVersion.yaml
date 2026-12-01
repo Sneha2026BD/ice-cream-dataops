@@ -2,6 +2,18 @@ workflowExternalId: wf_icapi_data_pipeline
 version: '1'
 workflowDefinition:
   tasks:
+  - externalId: create_asset_hierarchy_task
+    type: transformation
+    parameters:
+      transformation:
+        externalId: create_asset_hierarchy
+  - externalId: contextualize_ts_assets_task
+    type: transformation
+    parameters:
+      transformation:
+        externalId: contextualize_ts_assets
+    dependsOn:
+      - externalId: create_asset_hierarchy_task
   - externalId: icapi_datapoints_extractor_task
     type: function
     parameters:
@@ -12,10 +24,14 @@ workflowDefinition:
     timeout: 3600
     onFailure: abortWorkflow
     dependsOn:
-      - externalId: create_asset_hierarchy
-    dependsOn:
       - externalId: contextualize_ts_assets_task
+  - externalId: oee_timeseries_task
+    type: function
+    parameters:
+      function:
+        externalId: oee_timeseries
+    retries: 3
+    timeout: 3600
+    onFailure: abortWorkflow
     dependsOn:
-      - externalId: icapi_datapoints_extractor
-    dependsOn:
-      - externalId: oee_timeseries
+      - externalId: icapi_datapoints_extractor_task
