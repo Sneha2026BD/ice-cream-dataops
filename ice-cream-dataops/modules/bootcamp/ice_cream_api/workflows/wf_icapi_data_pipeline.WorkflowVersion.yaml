@@ -12,4 +12,10 @@ workflowDefinition:
     timeout: 3600
     onFailure: abortWorkflow
     dependsOn:
+      - externalId: create_asset_hierarchy
+    dependsOn:
       - externalId: contextualize_ts_assets_task
+    dependsOn:
+      - externalId: icapi_datapoints_extractor
+    dependsOn:
+      - externalId: oee_timeseries
